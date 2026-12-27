@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulasi BISKO (tugas mahasiswa)</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#fff;--fg:#17191f;--soft:#eef0f4;--line:#c9ced8;--ac:#b3122e;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14161b;--fg:#eef0f4;--soft:#22252e;--line:#444a58;--ac:#ff6178;--on:#14161b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14161b;--fg:#eef0f4;--soft:#22252e;--line:#444a58;--ac:#ff6178;--on:#14161b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+.note{background:var(--soft);padding:6px 16px;font-size:13px;text-align:center}
+nav,main{max-width:720px;margin:auto;padding:12px 16px}
+nav{display:flex;flex-wrap:wrap;gap:16px;border-bottom:1px solid var(--line)}
+a{color:var(--fg)}
+nav a[aria-current]{color:var(--ac);font-weight:700}
+h1{font-size:28px;line-height:1.2}
+section{display:none}
+label{display:block;margin:12px 0 4px}
+input,select,textarea,button{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+button{background:var(--ac);color:var(--on);border:0;margin-top:14px;font-weight:700;cursor:pointer}
+.out:not(:empty){background:var(--soft);border-left:4px solid var(--ac);padding:12px;margin-top:14px;white-space:pre-line}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<div class="note"><b>SIMULASI TUGAS KULIAH.</b> Bukan situs resmi merek atau toko mana pun. Produk, harga, ulasan, garansi, dan voucher semuanya fiktif. Jangan masukkan data asli.</div>
+<nav><a href="#beranda">Laptop Finder</a><a href="#value">Skor Value</a><a href="#harga">Price Tracker</a><a href="#garansi">Verifikasi Garansi</a><a href="#live">Live Offer</a><a href="#tentang">About</a></nav>
+<main>
+<section id="beranda">
+<h1>Laptop Finder: Cari Sesuai Kebutuhan &amp; Budget</h1>
+<form data-f="cari">
+<label for="guna">Kebutuhan kamu</label><select id="guna"><option>Kuliah</option><option>Desain</option><option>Gaming</option><option>Kerja</option></select>
+<label for="budget">Budget (juta rupiah)</label><input id="budget" type="number" min="1" required placeholder="Contoh: 12">
+<button>Lihat rekomendasi</button></form>
+<div class="out" role="status"></div>
+</section>
+<section id="value">
+<h1>Skor Value Laptop</h1>
+<p>Semua skor, spesifikasi, harga, dan ulasan di halaman ini adalah simulasi, bukan penilaian produk asli.</p>
+<label for="tipe">Pilih model</label><select id="tipe"></select>
+<div class="out" id="nilai" role="status"></div>
+</section>
+<section id="harga">
+<h1>Fitur Price &amp; Config Tracker</h1>
+<label for="model">Pilih laptop</label><select id="model"></select>
+<table><thead><tr><th>Bulan</th><th>Harga (simulasi)</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section id="garansi">
+<h1>Simulasi Cek Garansi</h1>
+<p>Nomor seri biasanya ada di stiker bawah laptop. Untuk mencoba, ketik DEMO12345.</p>
+<form data-f="garansi"><label for="sn">Nomor seri</label><input id="sn" required><button>Cek garansi</button></form>
+<div class="out" role="status"></div>
+</section>
+<section id="live">
+<h1>Fitur Verified Live Offer</h1>
+<p>Eksklusif live streaming. Isi nama untuk klaim voucher.</p>
+<form data-f="klaim"><label for="produk">Pilih seri</label><select id="produk"></select><label for="nama">Nama panggilan</label><input id="nama" required><button>Claim Live Voucher &amp; Garansi</button></form>
+<div class="out" role="status"></div>
+</section>
+<section id="tentang">
+<h1>Tentang BISKO</h1>
+<p>Hubungi Kami / Customer Support</p>
+<form data-f="pesan"><label for="isi">Pertanyaan kamu</label><textarea id="isi" rows="4" required></textarea><button>Kirim pertanyaan</button></form>
+<div class="out" role="status"></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(){
+ let h=location.hash.slice(1); if(!$(h))h='beranda';
+ document.querySelectorAll('section').forEach(s=>s.style.display=s.id===h?'block':'none');
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+// semua angka di bawah hanya simulasi: seri, segmen, harga(juta), skor, kompromi, pujian, keluhan
+const L=[['Tita','A',70,6.5,'Harga sangat tinggi dan bodi berat.','Performa paling kencang.','Mahal dan berat.'],
+['Rado','A',40,8,'Baterai cepat habis.','Kencang dan layar bagus.','Charger besar.'],
+['Steli','A',32,7,'TGP GPU lebih rendah untuk harga setinggi ini.','Tipis dan ringan.','Panas saat beban berat.'],
+['Veko','A',30,8.5,'Desain polos.','Performa sepadan.','Kipas berisik.'],
+['Krosi','B',21,8,'Bodi cukup berat.','Pendinginan baik.','Baterai biasa saja.'],
+['Tana','B',17,8.5,'Bodi plastik.','Game lancar.','Kipas berisik.'],
+['Sibo','B',14,7,'TGP GPU tergolong rendah.','Desain menarik.','Cepat hangat.'],
+['Tini','B',11,6.5,'Single fan, cek suhu saat main lama.','Harga terjangkau.','Pendinginan kurang.'],
+['Presti','C',18,8,'Kurang cocok untuk game berat.','Ringan dan premium.','Harga agak tinggi.'],
+['Sumi','C',22,6.5,'Harga tinggi untuk performanya.','Layar bisa dilipat.','Mahal.'],
+['Vena','C',13,8,'Bukan untuk game berat.','Enak untuk multitasking.','Speaker biasa.'],
+['Moda','C',9,7.5,'Single fan, tidak untuk beban berat.','Murah dan ringan.','Performa terbatas.'],
+['Pulo','B',19,7.5,'Bodi agak tebal.','Game lancar.','Kipas berisik.'],
+['Sodi','B',16,7,'TGP GPU tergolong rendah.','Tampilan bersih.','Baterai cepat habis.'],
+['Brava','B',13,7,'Layar biasa saja.','Harga menarik.','Cepat hangat.'],
+['Alfi','A',28,7.5,'Model lama, stok bisa terbatas.','Performa baik.','Berat.'],
+['Delto','A',27,7,'Model lama, stok bisa terbatas.','Ramping.','Panas saat main lama.'],
+['Kreo','C',30,7.5,'Harga tinggi.','Layar akurat untuk desain.','Mahal.']];
+const RAM={'Tita':64,'Rado':32,'Steli':32,'Veko':16,'Krosi':16,'Tana':16,'Sibo':16,'Tini':8,'Presti':16,'Sumi':16,'Vena':16,'Moda':8,'Pulo':16,'Sodi':16,'Brava':16,'Alfi':16,'Delto':16,'Kreo':32};
+['model','tipe','produk'].forEach(i=>$(i).innerHTML=L.map((x,n)=>`<option value="${n}">Laptop ${x[0]}</option>`).join(''));
+function nilai(){const x=L[$('tipe').value],alt=L.filter(y=>y[1]===x[1]&&y[3]>x[3]&&y[2]<=x[2]*1.25).sort((a,b)=>b[3]-a[3])[0];
+$('nilai').textContent=`Skor value: ${x[3]} dari 10\nHarga (simulasi): Rp${x[2]} juta\n🧠 RAM (simulasi): ${RAM[x[0]]} GB, ${RAM[x[0]]<16?'pas untuk tugas ringan, kurang untuk game atau desain berat.':'cukup untuk game dan multitasking.'}\n\n⚠️ Peringatan kompromi: ${x[4]}\n\n💬 Ringkasan ulasan (simulasi)\nPujian: ${x[5]}\nKeluhan: ${x[6]}\n\n💡 Alternatif lebih sepadan: ${alt?`Laptop ${alt[0]} (skor ${alt[3]}, Rp${alt[2]} juta)`:'belum ada di harga sekitar ini.'}`}
+$('tipe').onchange=nilai;nilai();harga();
+function harga(){const p=L[$('model').value][2];$('rows').innerHTML=[1.1,1.05,1].map((k,i)=>`<tr><td>${['Oktober','November','Desember'][i]}</td><td>Rp${(p*k).toFixed(1).replace('.',',')} juta</td></tr>`).join('')}
+$('model').onchange=harga;
+const jawab={
+ cari(){const g=$('guna').value,b=+$('budget').value,
+  pilih={Kuliah:['Moda','Brava','Vena','Tini','Sibo'],Desain:['Presti','Vena','Steli','Krosi','Kreo'],Gaming:['Pulo','Sodi','Brava','Alfi','Delto','Tita','Rado','Steli','Veko','Krosi','Tana','Sibo','Tini'],Kerja:['Presti','Sumi','Vena','Moda']}[g],
+  c=L.filter(x=>pilih.includes(x[0]));const ok=c.filter(x=>x[2]<=b).sort((x,y)=>y[3]-x[3]);
+  return ok.length?`Rekomendasi untuk ${g} (simulasi):\n`+ok.map(x=>`• Laptop ${x[0]}, Rp${x[2]} juta, skor ${x[3]}`).join('\n'):`Belum ada. Naikkan budget jadi minimal ${Math.min(...c.map(x=>x[2]))} juta.`},
+ garansi(){return $('sn').value.trim().toUpperCase()==='DEMO12345'?'SIMULASI: garansi aktif (bukan status asli).\nBerlaku sampai Desember 2027.':'Nomor seri tidak ditemukan. Coba ketik DEMO12345.'},
+ klaim(){return `Voucher Laptop ${L[$('produk').value][0]} berhasil diklaim, ${$('nama').value}!\nKode voucher: LIVE-DEMO`},
+ pesan(){return 'Pertanyaan terkirim ✅ (simulasi)'}
+};
+document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();const o=f.nextElementSibling,t=jawab[f.dataset.f](),b=f.querySelector('button'),l=b.textContent;b.disabled=true;b.textContent='Memproses...';o.textContent='';setTimeout(()=>{o.textContent=t;b.disabled=false;b.textContent=l},900)});
+</script>
+</body>
+</html>
